@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "빅케이스 판례 바로가기",
+  "version": "1.0.0",
+  "description": "제미나이(gemini.google.com)와 노트북LM(notebooklm.google.com)에서 케이스노트 링크나 판례 사건번호를 빅케이스(bigcase.ai) 검색 결과로 엽니다.",
+  "permissions": [
+    "contextMenus"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://gemini.google.com/*",
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
